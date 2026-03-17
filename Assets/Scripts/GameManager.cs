@@ -225,7 +225,12 @@ public class GameManager : MonoBehaviour/*, IUnityAdsListener*/
     public void GameOver()
 	{
 		Time.timeScale = 0;
-		if (Character.is100Percent)
+        PauseManager pauseManager = GetComponent<PauseManager>();
+        if (pauseManager != null)
+        {
+            pauseManager.SetPauseButtonActive(false);
+        }
+        if (Character.is100Percent)
 		{ hundredPercentPopUp.SetActive(true);
 			return;
 		}

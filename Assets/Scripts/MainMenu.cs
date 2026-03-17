@@ -19,8 +19,19 @@ public class MainMenu : MonoBehaviour
 	
 	public void PlayAgain()
     {
-		Time.timeScale = 1;
-		SceneManager.LoadScene("Mainmenu");
+		Time.timeScale = 1; if (GameManager.gm != null)
+        if (GameManager.gm != null)
+		{
+			// Try to get the PauseManager component
+			PauseManager pauseManager = GameManager.gm.GetComponent<PauseManager>();
+        
+			if (pauseManager != null && pauseManager.PauseButton != null)
+			{
+				// Set the pause button to active (visible) for the new game session
+				pauseManager.SetPauseButtonActive(true);
+			}
+		}
+        SceneManager.LoadScene("Mainmenu");
 	}
 	public void GameOver()
 	{

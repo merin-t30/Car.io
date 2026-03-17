@@ -93,7 +93,11 @@ public class MainmenuManager : MonoBehaviour
     void InAppPurchaseInitialization()
     {
         if (PlayerPrefs.HasKey("IsPurchasedPremium"))
+        {
+            Debug.Log("Purchase premium");
             removeAdBtn.SetActive(false);
+        }
+
         else if (PlayerPrefs.HasKey("RemoveAdPurchased"))
         {
             removeAdBtn.SetActive(false);

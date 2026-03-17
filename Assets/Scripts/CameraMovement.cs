@@ -11,7 +11,8 @@ public class CameraMovement : MonoBehaviour
     //{
     //    target = cars.GetChild(PlayerPrefs.GetInt("SelectedCar"));
     //    startOffset = transform.position - target.position;
-    //    Debug.LogError("offest" + startOffset);//offest(0.0, 21.2, -16.2)
+    //    Debug.LogError("offest" + startOffset);//offest(0.0, 21.2, -16.2)
+
     //}
     private void Start()
     {
